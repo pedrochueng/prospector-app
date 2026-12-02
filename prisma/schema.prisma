@@ -1,0 +1,89 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Status {
+  NOVO
+  ANALISAR
+  ANALISADO
+  SITE_FEITO
+  ENVIADO
+  RESPONDEU
+  FECHOU
+  PERDIDO
+}
+
+model Busca {
+  id              String    @id @default(cuid())
+  nicho           String
+  regiao          String
+  cobertura       String    @default("rapida")
+  agendada        Boolean   @default(false)
+  ultimaExecucao  DateTime?
+  criadaEm        DateTime  @default(now())
+  leads           Lead[]
+
+  @@unique([nicho, regiao])
+}
+
+// Contador mensal de chamadas ao Google Places: teto de custo (MAX_CHAMADAS_MES).
+model UsoApi {
+  mes      String @id
+  chamadas Int    @default(0)
+}
+
+model Lead {
+  id             String    @id @default(cuid())
+  buscaId        String?
+  busca          Busca?    @relation(fields: [buscaId], references: [id], onDelete: SetNull)
+  placeId        String?   @unique
+  nome           String
+  categoria      String    @default("")
+  endereco       String    @default("")
+  bairro         String    @default("")
+  telefone       String    @default("")
+  whatsapp       String    @default("")
+  website        String    @default("")
+  instagram      String    @default("")
+  facebook       String    @default("")
+  email          String    @default("")
+  nota           Float?
+  avaliacoes     Int       @default(0)
+  score          Int       @default(0)
+  status         Status    @default(NOVO)
+  gancho         String    @default("")
+  notas          String    @default("")
+  proximoRetorno DateTime?
+  ultimoContato  DateTime?
+  valorFechado   Int?
+  criadoEm       DateTime  @default(now())
+  atualizadoEm   DateTime  @updatedAt
+  eventos        Evento[]
+
+  @@index([status])
+  @@index([score])
+}
+
+model Evento {
+  id     String   @id @default(cuid())
+  leadId String
+  lead   Lead     @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  tipo   String
+  texto  String   @default("")
+  em     DateTime @default(now())
+
+  @@index([leadId, em])
+}
+
+model TentativaLogin {
+  id String   @id @default(cuid())
+  ip String
+  em DateTime @default(now())
+
+  @@index([ip, em])
+}

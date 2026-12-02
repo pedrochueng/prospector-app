@@ -1,0 +1,9 @@
+allowBuilds:
+  sharp: false
+  unrs-resolver: false
+  # esbuild e workerd so servem a ferramentas de desenvolvimento (tsx, tailwind): sem script de build.
+  esbuild: false
+  workerd: false
+  # Prisma baixa seus binarios no postinstall; necessario para `prisma generate` e migracoes.
+  prisma: true
+  "@prisma/engines": true

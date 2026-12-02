@@ -1,0 +1,26 @@
+# dependencias
+node_modules/
+.pnpm-store/
+
+# build
+.next/
+out/
+build/
+*.tsbuildinfo
+next-env.d.ts
+
+# prisma (gerado no postinstall)
+src/generated/
+
+# segredos - nunca versionar
+.env
+.env.*
+!.env.example
+.senha-*.txt
+
+# vercel
+.vercel
+
+# misc
+.DS_Store
+*.log

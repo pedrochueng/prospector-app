@@ -1,0 +1,16 @@
+# Postgres local para desenvolvimento. Em producao use o Postgres do Supabase (DATABASE_URL no Vercel).
+services:
+  db:
+    image: postgres:17
+    container_name: prospector-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    ports:
+      - "127.0.0.1:5433:5432" # so localhost
+    volumes:
+      - prospector_pg:/var/lib/postgresql/data
+volumes:
+  prospector_pg:
